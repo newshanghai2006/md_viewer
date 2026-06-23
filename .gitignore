@@ -1,0 +1,14 @@
+# 忽略特定的文件
+# secret.txt
+# config.json
+
+# 忽略所有 .log 结尾的日志文件
+# *.log
+
+# 忽略整个文件夹（比如依赖包或编译产物）
+release/
+node_modules/
+
+# 忽略特定文件夹下的某个文件
+# dist/config.json
+node_modules/electron/dist/electron.exe

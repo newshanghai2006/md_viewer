@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>mdview</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar" aria-label="Markdown file controls">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <h1>mdview</h1>
+            <p>本地 Markdown 阅读器</p>
+          </div>
+        </div>
+
+        <label class="open-button">
+          <input id="fileInput" type="file" accept=".md,.markdown,.mdown,.mkd,text/markdown,text/plain">
+          <span id="openButtonText">打开 Markdown</span>
+        </label>
+
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <span>拖放 .md 文件到这里</span>
+        </div>
+
+        <section class="file-card" aria-live="polite">
+          <span class="label">当前文档</span>
+          <strong id="fileName">未打开文件</strong>
+          <span id="fileMeta">请选择一个 .md 文件开始阅读</span>
+        </section>
+
+        <div class="view-options" role="group" aria-label="View options">
+          <button id="themeToggle" type="button" title="切换浅色/深色">主题</button>
+          <button id="sourceToggle" type="button" title="显示或隐藏源文">源文</button>
+        </div>
+      </aside>
+
+      <section class="reader-pane">
+        <div class="toolbar">
+          <div>
+            <span class="eyebrow">Preview</span>
+            <h2 id="docTitle">打开一个 Markdown 文档</h2>
+          </div>
+          <div class="status" id="status">准备就绪</div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">#</div>
+          <p>选择或拖入本地 Markdown 文件后，会在这里显示排版后的阅读视图。</p>
+        </div>
+
+        <article id="preview" class="markdown-body" hidden></article>
+        <textarea id="sourceView" class="source-view" spellcheck="false" hidden></textarea>
+      </section>
+    </main>
+
+    <script src="./vendor/markdown-it.min.js"></script>
+    <script src="./markdown.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
